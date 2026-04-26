@@ -22,12 +22,15 @@ export default function UploadPage() {
 
   return (
     <div className="max-w-5xl">
-      <h1 className="mb-1 text-2xl font-semibold">Unggah Invoice — {KIND_LABEL[kind]}</h1>
-      <p className="mb-6 text-sm text-slate-500">
-        Unggah foto/PDF invoice. Sistem akan memindai menggunakan OCR (Tesseract) lalu menampilkan
-        hasilnya untuk Anda tinjau sebelum disimpan ke database.
-      </p>
-      {w.err && <div className="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">{w.err}</div>}
+      <div className="mb-6">
+        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Unggah Invoice</div>
+        <h1 className="heading mt-1">{KIND_LABEL[kind]}</h1>
+        <p className="muted mt-1">
+          Unggah foto/PDF invoice. Sistem memindai dengan OCR (Tesseract) lalu menampilkan
+          hasilnya untuk Anda tinjau sebelum disimpan.
+        </p>
+      </div>
+      {w.err && <div className="alert-error mb-4">{w.err}</div>}
       <ScanForm
         factories={factories}
         factoryId={w.factoryId}

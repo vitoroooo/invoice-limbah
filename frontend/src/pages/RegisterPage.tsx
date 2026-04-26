@@ -30,59 +30,33 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100">
-      <form onSubmit={onSubmit} className="w-full max-w-sm rounded-lg bg-white p-6 shadow">
-        <h1 className="mb-1 text-xl font-semibold">Daftar Akun</h1>
-        <p className="mb-4 text-sm text-slate-500">
-          Akun pertama yang didaftarkan otomatis menjadi <b>admin</b>.
-        </p>
-
-        <label className="mb-3 block">
-          <span className="text-sm">Nama Lengkap</span>
-          <input
-            required
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-          />
-        </label>
-        <label className="mb-3 block">
-          <span className="text-sm">Email</span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-          />
+    <div className="relative flex min-h-screen items-center justify-center bg-jet px-4">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(216,170,34,0.12),_transparent_55%)]" />
+      <form onSubmit={onSubmit} className="relative z-10 w-full max-w-sm card">
+        <div className="mb-6 text-center">
+          <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold">Invoice Limbah</div>
+          <h1 className="mt-2 text-2xl font-semibold text-silver">Daftar Akun</h1>
+          <p className="muted mt-1">Akun pertama otomatis menjadi <span className="text-gold">admin</span>.</p>
+        </div>
+        <label className="mb-4 block">
+          <span className="label">Nama Lengkap</span>
+          <input required value={fullName} onChange={(e) => setFullName(e.target.value)} className="input" />
         </label>
         <label className="mb-4 block">
-          <span className="text-sm">Kata Sandi (min 6 karakter)</span>
-          <input
-            type="password"
-            required
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-          />
+          <span className="label">Email</span>
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
         </label>
-
-        {err && <div className="mb-3 rounded bg-red-50 p-2 text-sm text-red-700">{err}</div>}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded bg-emerald-600 py-2 text-white hover:bg-emerald-700 disabled:opacity-50"
-        >
+        <label className="mb-5 block">
+          <span className="label">Kata Sandi (min 6 karakter)</span>
+          <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="input" />
+        </label>
+        {err && <div className="alert-error mb-4">{err}</div>}
+        <button type="submit" disabled={submitting} className="btn-primary w-full">
           {submitting ? "Memuat..." : "Daftar"}
         </button>
-
-        <p className="mt-4 text-center text-sm text-slate-500">
+        <p className="muted mt-5 text-center text-xs">
           Sudah punya akun?{" "}
-          <Link to="/login" className="text-emerald-700 hover:underline">
-            Masuk
-          </Link>
+          <Link to="/login" className="font-semibold text-gold hover:underline">Masuk</Link>
         </p>
       </form>
     </div>

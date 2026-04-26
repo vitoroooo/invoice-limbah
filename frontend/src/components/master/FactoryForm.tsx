@@ -34,36 +34,30 @@ export default function FactoryForm({ onCreated }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mb-6 grid gap-3 rounded-lg border border-slate-200 bg-white p-4 md:grid-cols-2">
+    <form onSubmit={onSubmit} className="card mb-6 grid gap-3 md:grid-cols-2">
       <label>
-        <span className="text-sm">Nama Pabrik *</span>
-        <input required value={name} onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
+        <span className="label">Nama Pabrik *</span>
+        <input required value={name} onChange={(e) => setName(e.target.value)} className="input" />
       </label>
       <label>
-        <span className="text-sm">Telepon</span>
-        <input value={phone} onChange={(e) => setPhone(e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
+        <span className="label">Telepon</span>
+        <input value={phone} onChange={(e) => setPhone(e.target.value)} className="input" />
       </label>
       <label className="md:col-span-2">
-        <span className="text-sm">Alamat</span>
-        <input value={address} onChange={(e) => setAddress(e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
+        <span className="label">Alamat</span>
+        <input value={address} onChange={(e) => setAddress(e.target.value)} className="input" />
       </label>
       <label className="md:col-span-2">
-        <span className="text-sm">Template Key (opsional)</span>
+        <span className="label">Template Key (opsional)</span>
         <input value={templateKey} onChange={(e) => setTemplateKey(e.target.value)}
-          placeholder="mis. peleburan_maju_v1"
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
-        <span className="mt-1 block text-xs text-slate-500">
-          Untuk memilih parser OCR khusus per pabrik. Kosongkan jika menggunakan parser umum.
+          placeholder="mis. peleburan_maju_v1" className="input" />
+        <span className="mt-1.5 block text-xs text-platinum">
+          Untuk parser OCR khusus per pabrik. Kosongkan untuk parser umum.
         </span>
       </label>
-      {err && <div className="md:col-span-2 rounded bg-red-50 p-2 text-sm text-red-700">{err}</div>}
+      {err && <div className="alert-error md:col-span-2">{err}</div>}
       <div className="md:col-span-2">
-        <button className="rounded bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700">
-          Tambah Pabrik
-        </button>
+        <button className="btn-primary">Tambah Pabrik</button>
       </div>
     </form>
   );

@@ -21,7 +21,10 @@ export default function ScrapTypesPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="mb-4 text-2xl font-semibold">Jenis Limbah</h1>
+      <div className="mb-6">
+        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Master Data</div>
+        <h1 className="heading mt-1">Jenis Limbah</h1>
+      </div>
       {isAdmin && <ScrapTypeForm onCreated={() => void reload()} />}
       <ScrapTypeTable items={items} isAdmin={isAdmin} onDelete={(id) => void onDelete(id)} />
     </div>

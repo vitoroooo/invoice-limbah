@@ -21,7 +21,10 @@ export default function FactoriesPage() {
 
   return (
     <div className="max-w-4xl">
-      <h1 className="mb-4 text-2xl font-semibold">Pabrik / Peleburan</h1>
+      <div className="mb-6">
+        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Master Data</div>
+        <h1 className="heading mt-1">Pabrik / Peleburan</h1>
+      </div>
       {isAdmin && <FactoryForm onCreated={() => void reload()} />}
       <FactoryTable items={items} isAdmin={isAdmin} onDelete={(id) => void onDelete(id)} />
     </div>

@@ -33,51 +33,29 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100">
-      <form
-        onSubmit={onSubmit}
-        className="w-full max-w-sm rounded-lg bg-white p-6 shadow"
-        aria-label="Form masuk"
-      >
-        <h1 className="mb-1 text-xl font-semibold">Masuk</h1>
-        <p className="mb-4 text-sm text-slate-500">Aplikasi Pencatatan Invoice Limbah</p>
-
-        <label className="mb-3 block">
-          <span className="text-sm">Email</span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-          />
-        </label>
+    <div className="relative flex min-h-screen items-center justify-center bg-jet px-4">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(185,1,1,0.18),_transparent_55%)]" />
+      <form onSubmit={onSubmit} className="relative z-10 w-full max-w-sm card" aria-label="Form masuk">
+        <div className="mb-6 text-center">
+          <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold">Invoice Limbah</div>
+          <h1 className="mt-2 text-2xl font-semibold text-silver">Masuk</h1>
+          <p className="muted mt-1">Aplikasi pencatatan invoice limbah</p>
+        </div>
         <label className="mb-4 block">
-          <span className="text-sm">Kata Sandi</span>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-          />
+          <span className="label">Email</span>
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
         </label>
-
-        {err && <div className="mb-3 rounded bg-red-50 p-2 text-sm text-red-700">{err}</div>}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded bg-emerald-600 py-2 text-white hover:bg-emerald-700 disabled:opacity-50"
-        >
+        <label className="mb-5 block">
+          <span className="label">Kata Sandi</span>
+          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="input" />
+        </label>
+        {err && <div className="alert-error mb-4">{err}</div>}
+        <button type="submit" disabled={submitting} className="btn-primary w-full">
           {submitting ? "Memuat..." : "Masuk"}
         </button>
-
-        <p className="mt-4 text-center text-sm text-slate-500">
+        <p className="muted mt-5 text-center text-xs">
           Belum punya akun?{" "}
-          <Link to="/register" className="text-emerald-700 hover:underline">
-            Daftar
-          </Link>
+          <Link to="/register" className="font-semibold text-gold hover:underline">Daftar</Link>
         </p>
       </form>
     </div>

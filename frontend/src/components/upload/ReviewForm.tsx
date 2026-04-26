@@ -23,66 +23,36 @@ export default function ReviewForm({ scrapTypes, state, onChange, submitting, on
     onChange({ ...state, [k]: v });
 
   return (
-    <form onSubmit={onSubmit} className="rounded-lg border border-slate-200 bg-white p-5">
-      <h2 className="mb-3 text-lg font-semibold">Tinjau & Simpan</h2>
+    <form onSubmit={onSubmit} className="card">
+      <h2 className="mb-4 text-lg font-semibold text-silver">Tinjau & Simpan</h2>
       <label className="mb-3 block">
-        <span className="text-sm">Nomor Invoice</span>
-        <input
-          required
-          value={state.invoiceNumber}
-          onChange={(e) => set("invoiceNumber", e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-        />
+        <span className="label">Nomor Invoice</span>
+        <input required value={state.invoiceNumber} onChange={(e) => set("invoiceNumber", e.target.value)} className="input" />
       </label>
       <label className="mb-3 block">
-        <span className="text-sm">Tanggal</span>
-        <input
-          required
-          type="date"
-          value={state.invoiceDate}
-          onChange={(e) => set("invoiceDate", e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-        />
+        <span className="label">Tanggal</span>
+        <input required type="date" value={state.invoiceDate} onChange={(e) => set("invoiceDate", e.target.value)} className="input" />
       </label>
       <label className="mb-3 block">
-        <span className="text-sm">Jenis Limbah</span>
-        <select
-          value={state.scrapTypeId}
-          onChange={(e) => set("scrapTypeId", e.target.value ? Number(e.target.value) : "")}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-        >
+        <span className="label">Jenis Limbah</span>
+        <select value={state.scrapTypeId}
+          onChange={(e) => set("scrapTypeId", e.target.value ? Number(e.target.value) : "")} className="input">
           <option value="">— (kosongkan) —</option>
           {scrapTypes.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
+            <option key={s.id} value={s.id}>{s.name}</option>
           ))}
         </select>
       </label>
       <label className="mb-3 block">
-        <span className="text-sm">Total Harga (Rp)</span>
-        <input
-          required
-          inputMode="decimal"
-          value={state.totalAmount}
-          onChange={(e) => set("totalAmount", e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-        />
+        <span className="label">Total Harga (Rp)</span>
+        <input required inputMode="decimal" value={state.totalAmount}
+          onChange={(e) => set("totalAmount", e.target.value)} className="input" />
       </label>
-      <label className="mb-4 block">
-        <span className="text-sm">Catatan</span>
-        <textarea
-          rows={3}
-          value={state.notes}
-          onChange={(e) => set("notes", e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
-        />
+      <label className="mb-5 block">
+        <span className="label">Catatan</span>
+        <textarea rows={3} value={state.notes} onChange={(e) => set("notes", e.target.value)} className="input" />
       </label>
-      <button
-        type="submit"
-        disabled={submitting}
-        className="w-full rounded bg-emerald-600 py-2 text-white hover:bg-emerald-700 disabled:opacity-50"
-      >
+      <button type="submit" disabled={submitting} className="btn-primary w-full">
         {submitting ? "Menyimpan..." : "Simpan ke Database"}
       </button>
     </form>

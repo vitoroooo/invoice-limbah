@@ -30,13 +30,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-jet px-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-jet px-4 py-10">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(216,170,34,0.12),_transparent_55%)]" />
       <form onSubmit={onSubmit} className="relative z-10 w-full max-w-sm card">
-        <div className="mb-6 text-center">
-          <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold">Invoice Limbah</div>
-          <h1 className="mt-2 text-2xl font-semibold text-silver">Daftar Akun</h1>
-          <p className="muted mt-1">Akun pertama otomatis menjadi <span className="text-gold">admin</span>.</p>
+        <div className="mb-6 flex flex-col items-center text-center">
+          <img src="/logo.png" alt="Logo Manggala Agung Perkasa" className="h-16 w-16" />
+          <div className="mt-3 text-[10px] font-bold uppercase tracking-[0.3em] text-gold">Manggala Agung Perkasa</div>
+          <h1 className="mt-2 text-2xl font-semibold text-silver">Daftar</h1>
+          <p className="muted mt-1 text-xs">Akun pertama otomatis menjadi <span className="text-gold">admin</span>.</p>
         </div>
         <label className="mb-4 block">
           <span className="label">Nama Lengkap</span>

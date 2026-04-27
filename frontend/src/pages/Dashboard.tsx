@@ -28,16 +28,13 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="mb-6">
-        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Ringkasan</div>
-        <h1 className="heading mt-1">Dashboard</h1>
-      </div>
+      <h1 className="heading mb-5">Dashboard</h1>
       {err && <div className="alert-error mb-4">{err}</div>}
-      <div className="grid gap-5 md:grid-cols-2">
-        <Card title="Penjualan Limbah" subtitle="kepada peleburan" summary={sales}
-          listLink="/invoices/sales" uploadLink="/upload/sales" accent="text-victory" />
-        <Card title="Pembelian Limbah" subtitle="dari pabrik" summary={purchase}
-          listLink="/invoices/purchase" uploadLink="/upload/purchase" accent="text-gold" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Card title="Penjualan" summary={sales} listLink="/invoices/sales"
+          uploadLink="/upload/sales" accent="text-victory" />
+        <Card title="Pembelian" summary={purchase} listLink="/invoices/purchase"
+          uploadLink="/upload/purchase" accent="text-gold" />
       </div>
     </div>
   );
@@ -45,33 +42,29 @@ export default function Dashboard() {
 
 interface CardProps {
   title: string;
-  subtitle: string;
   summary: Summary | null;
   listLink: string;
   uploadLink: string;
   accent: string;
 }
 
-function Card({ title, subtitle, summary, listLink, uploadLink, accent }: CardProps) {
+function Card({ title, summary, listLink, uploadLink, accent }: CardProps) {
   return (
     <div className="card">
-      <div className="mb-5">
-        <div className={`text-[11px] font-bold uppercase tracking-[0.2em] ${accent}`}>{subtitle}</div>
-        <h2 className="mt-1 text-lg font-semibold text-silver">{title}</h2>
-      </div>
-      <div className="grid grid-cols-2 gap-4 border-y border-graphite py-5">
+      <h2 className={`text-base font-semibold ${accent}`}>{title}</h2>
+      <div className="mt-4 grid grid-cols-2 gap-4 border-y border-graphite py-4">
         <div>
-          <div className="label">Jumlah Invoice</div>
-          <div className="mt-2 text-3xl font-semibold text-silver">{summary?.count ?? "—"}</div>
+          <div className="label">Invoice</div>
+          <div className="mt-1 text-2xl font-semibold text-silver md:text-3xl">{summary?.count ?? "—"}</div>
         </div>
         <div>
-          <div className="label">Total Nilai</div>
-          <div className="mt-2 text-3xl font-semibold text-silver">{formatRupiah(summary?.total ?? null)}</div>
+          <div className="label">Total</div>
+          <div className="mt-1 text-xl font-semibold text-silver md:text-2xl">{formatRupiah(summary?.total ?? null)}</div>
         </div>
       </div>
-      <div className="mt-5 flex gap-2">
-        <Link to={uploadLink} className="btn-primary">Unggah Invoice</Link>
-        <Link to={listLink} className="btn-secondary">Lihat Daftar</Link>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link to={uploadLink} className="btn-primary">Unggah</Link>
+        <Link to={listLink} className="btn-secondary">Daftar</Link>
       </div>
     </div>
   );

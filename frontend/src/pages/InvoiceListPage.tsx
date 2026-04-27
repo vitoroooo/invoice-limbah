@@ -7,8 +7,8 @@ import { useInvoiceList } from "../hooks/useInvoiceList";
 import type { InvoiceKind } from "../types";
 
 const KIND_LABEL: Record<InvoiceKind, string> = {
-  sales: "Penjualan Limbah",
-  purchase: "Pembelian Limbah",
+  sales: "Penjualan",
+  purchase: "Pembelian",
 };
 
 export default function InvoiceListPage() {
@@ -20,12 +20,9 @@ export default function InvoiceListPage() {
 
   return (
     <div>
-      <div className="mb-6 flex items-end justify-between">
-        <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Daftar Invoice</div>
-          <h1 className="heading mt-1">{KIND_LABEL[kind]}</h1>
-        </div>
-        <Link to={`/upload/${kind}`} className="btn-primary">+ Unggah Invoice</Link>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="heading">{KIND_LABEL[kind]}</h1>
+        <Link to={`/upload/${kind}`} className="btn-primary">+ Unggah</Link>
       </div>
       <InvoiceFilters
         factories={factories}

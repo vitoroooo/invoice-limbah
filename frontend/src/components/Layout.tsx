@@ -1,49 +1,47 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
 
 import { useAuth } from "../lib/auth";
-
-const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `nav-link ${isActive ? "nav-link-active" : "nav-link-idle"}`;
-
-const sectionTitle =
-  "px-3 pt-5 pb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-steel";
+import Sidebar from "./Sidebar";
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
     <div className="flex min-h-screen bg-jet text-silver">
-      <aside className="flex w-64 shrink-0 flex-col border-r border-graphite bg-shield">
-        <div className="border-b border-graphite px-5 py-5">
-          <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">PT Peleburan</div>
-          <div className="mt-1 text-lg font-semibold text-silver">Invoice Limbah</div>
-        </div>
-        <nav className="flex-1 px-3 pb-4 pt-2">
-          <NavLink to="/" end className={linkClass}>Dashboard</NavLink>
-
-          <div className={sectionTitle}>Penjualan Limbah</div>
-          <NavLink to="/upload/sales" className={linkClass}>Unggah Invoice Penjualan</NavLink>
-          <NavLink to="/invoices/sales" className={linkClass}>Daftar Invoice Penjualan</NavLink>
-
-          <div className={sectionTitle}>Pembelian Limbah</div>
-          <NavLink to="/upload/purchase" className={linkClass}>Unggah Invoice Pembelian</NavLink>
-          <NavLink to="/invoices/purchase" className={linkClass}>Daftar Invoice Pembelian</NavLink>
-
-          <div className={sectionTitle}>Master Data</div>
-          <NavLink to="/master/factories" className={linkClass}>Pabrik / Peleburan</NavLink>
-          <NavLink to="/master/scrap-types" className={linkClass}>Jenis Limbah</NavLink>
-        </nav>
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-graphite bg-shield md:flex">
+        <Sidebar />
       </aside>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40 bg-black/70 md:hidden" onClick={close} aria-hidden />
+          <aside className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-graphite bg-shield shadow-elev md:hidden">
+            <Sidebar onNavigate={close} />
+          </aside>
+        </>
+      )}
 
-      <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-graphite bg-shield px-6 py-4">
-          <div className="text-sm text-platinum">
-            Selamat datang, <span className="font-semibold text-silver">{user?.full_name}</span>
-            <span className="badge-role ml-3">{user?.role}</span>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between gap-3 border-b border-graphite bg-shield px-4 py-3 md:px-6 md:py-4">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Buka menu"
+            className="btn-secondary !px-3 !py-2 md:hidden"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <div className="min-w-0 flex-1 truncate text-sm text-platinum">
+            <span className="hidden sm:inline">Halo, </span>
+            <span className="font-semibold text-silver">{user?.full_name}</span>
+            <span className="badge-role ml-2">{user?.role}</span>
           </div>
           <button onClick={logout} className="btn-secondary">Keluar</button>
         </header>
-        <main className="flex-1 overflow-auto p-6 lg:p-8">
+        <main className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

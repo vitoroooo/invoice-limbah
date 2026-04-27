@@ -25,22 +25,18 @@ export default function ScrapTypeForm({ onCreated }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mb-6 grid gap-3 rounded-lg border border-slate-200 bg-white p-4">
+    <form onSubmit={onSubmit} className="card mb-6 grid gap-3">
       <label>
-        <span className="text-sm">Nama Jenis (Besi, Baja, Scrub, dll) *</span>
-        <input required value={name} onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
+        <span className="label">Nama Jenis (Besi, Baja, Scrub, dll) *</span>
+        <input required value={name} onChange={(e) => setName(e.target.value)} className="input" />
       </label>
       <label>
-        <span className="text-sm">Deskripsi</span>
-        <input value={description} onChange={(e) => setDescription(e.target.value)}
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
+        <span className="label">Deskripsi</span>
+        <input value={description} onChange={(e) => setDescription(e.target.value)} className="input" />
       </label>
-      {err && <div className="rounded bg-red-50 p-2 text-sm text-red-700">{err}</div>}
+      {err && <div className="alert-error">{err}</div>}
       <div>
-        <button className="rounded bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700">
-          Tambah Jenis
-        </button>
+        <button className="btn-primary">Tambah Jenis</button>
       </div>
     </form>
   );

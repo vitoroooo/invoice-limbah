@@ -2,13 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #050505;
+    color: #e2e2e2;
+    -webkit-font-smoothing: antialiased;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="file"]::-webkit-file-upload-button {
+    filter: invert(0.85);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-graphite bg-shield p-5 shadow-elev;
+  }
+  .label {
+    @apply block text-[11px] font-semibold uppercase tracking-[0.12em] text-platinum;
+  }
+  .input {
+    @apply mt-1.5 w-full rounded-md border border-graphite bg-graphite/40 px-3 py-2 text-sm text-silver
+           placeholder:text-platinum/40 focus:border-manggala focus:outline-none
+           focus:ring-2 focus:ring-manggala/40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-manggala px-4 py-2 text-sm
+           font-semibold text-silver shadow-md shadow-black/40 transition hover:bg-deep-red
+           focus:outline-none focus:ring-2 focus:ring-manggala/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-graphite bg-shield
+           px-3 py-2 text-sm font-medium text-silver transition hover:border-platinum/40
+           hover:bg-graphite focus:outline-none focus:ring-2 focus:ring-platinum/40;
+  }
+  .btn-danger {
+    @apply text-xs font-semibold uppercase tracking-wider text-manggala transition hover:text-silver;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+  .badge-success {
+    @apply badge border border-victory/40 bg-victory/15 text-victory;
+  }
+  .badge-warn {
+    @apply badge border border-gold/40 bg-gold/15 text-gold;
+  }
+  .badge-role {
+    @apply badge border border-gold/50 bg-gold/10 uppercase tracking-[0.18em] text-gold;
+  }
+  .alert-error {
+    @apply rounded-md border border-manggala/40 bg-manggala/10 p-3 text-sm text-silver;
+  }
+  .heading {
+    @apply text-2xl font-semibold tracking-tight text-silver;
+  }
+  .muted {
+    @apply text-sm text-platinum;
+  }
+  .nav-link {
+    @apply block rounded-md px-3 py-2 text-sm font-medium transition;
+  }
+  .nav-link-idle {
+    @apply text-platinum hover:bg-graphite/70 hover:text-silver;
+  }
+  .nav-link-active {
+    @apply bg-manggala text-silver shadow-md shadow-black/50;
+  }
 }

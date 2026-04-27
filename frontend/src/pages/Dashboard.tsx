@@ -28,67 +28,43 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold">Dashboard</h1>
-      {err && <div className="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">{err}</div>}
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card
-          title="Penjualan Limbah (kepada peleburan)"
-          summary={sales}
-          color="bg-emerald-50 border-emerald-200"
-          listLink="/invoices/sales"
-          uploadLink="/upload/sales"
-        />
-        <Card
-          title="Pembelian Limbah (dari pabrik)"
-          summary={purchase}
-          color="bg-sky-50 border-sky-200"
-          listLink="/invoices/purchase"
-          uploadLink="/upload/purchase"
-        />
+      <h1 className="heading mb-5">Dashboard</h1>
+      {err && <div className="alert-error mb-4">{err}</div>}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Card title="Penjualan" summary={sales} listLink="/invoices/sales"
+          uploadLink="/upload/sales" accent="text-victory" />
+        <Card title="Pembelian" summary={purchase} listLink="/invoices/purchase"
+          uploadLink="/upload/purchase" accent="text-gold" />
       </div>
     </div>
   );
 }
 
-function Card({
-  title,
-  summary,
-  color,
-  listLink,
-  uploadLink,
-}: {
+interface CardProps {
   title: string;
   summary: Summary | null;
-  color: string;
   listLink: string;
   uploadLink: string;
-}) {
+  accent: string;
+}
+
+function Card({ title, summary, listLink, uploadLink, accent }: CardProps) {
   return (
-    <div className={`rounded-lg border p-5 ${color}`}>
-      <h2 className="mb-4 text-lg font-semibold">{title}</h2>
-      <div className="grid grid-cols-2 gap-4">
+    <div className="card">
+      <h2 className={`text-base font-semibold ${accent}`}>{title}</h2>
+      <div className="mt-4 grid grid-cols-2 gap-4 border-y border-graphite py-4">
         <div>
-          <div className="text-xs uppercase text-slate-500">Jumlah Invoice</div>
-          <div className="text-2xl font-bold">{summary?.count ?? "-"}</div>
+          <div className="label">Invoice</div>
+          <div className="mt-1 text-2xl font-semibold text-silver md:text-3xl">{summary?.count ?? "—"}</div>
         </div>
         <div>
-          <div className="text-xs uppercase text-slate-500">Total Nilai</div>
-          <div className="text-2xl font-bold">{formatRupiah(summary?.total ?? null)}</div>
+          <div className="label">Total</div>
+          <div className="mt-1 text-xl font-semibold text-silver md:text-2xl">{formatRupiah(summary?.total ?? null)}</div>
         </div>
       </div>
-      <div className="mt-4 flex gap-2">
-        <Link
-          to={uploadLink}
-          className="rounded bg-emerald-600 px-3 py-1.5 text-sm text-white hover:bg-emerald-700"
-        >
-          Unggah Invoice
-        </Link>
-        <Link
-          to={listLink}
-          className="rounded border border-slate-300 px-3 py-1.5 text-sm hover:bg-white"
-        >
-          Lihat Daftar
-        </Link>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link to={uploadLink} className="btn-primary">Unggah</Link>
+        <Link to={listLink} className="btn-secondary">Daftar</Link>
       </div>
     </div>
   );
